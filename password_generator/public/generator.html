@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Password</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="generator-body">
+  <main class="workspace-shell">
+    <section class="panel panel-form">
+      <div class="panel-header">
+        <a class="back-link" href="/">Home</a>
+        <span class="panel-tag">Local Web App</span>
+      </div>
+      <h1>Create a strong password</h1>
+      <p class="panel-copy">
+        Set the password requirements below. If you enter a name, the generated password will also be saved locally.
+      </p>
+
+      <form id="password-form" class="password-form">
+        <label class="field">
+          <span>Password Name</span>
+          <input id="save-name" type="text" maxlength="80" placeholder="Example: Email Login">
+        </label>
+
+        <label class="field">
+          <span>Password Length</span>
+          <div class="length-grid">
+            <input id="length-range" type="range" min="8" max="64" value="16">
+            <output id="length-output" for="length-range">16</output>
+          </div>
+          <input id="length-number" type="number" min="8" max="64" value="16">
+        </label>
+
+        <fieldset class="options-group">
+          <legend>Character Types</legend>
+          <label class="option-item">
+            <input id="include-lowercase" type="checkbox" checked>
+            <span>Lowercase letters</span>
+          </label>
+          <label class="option-item">
+            <input id="include-uppercase" type="checkbox" checked>
+            <span>Uppercase letters</span>
+          </label>
+          <label class="option-item">
+            <input id="include-numbers" type="checkbox" checked>
+            <span>Numbers</span>
+          </label>
+          <label class="option-item">
+            <input id="include-symbols" type="checkbox" checked>
+            <span>Special symbols</span>
+          </label>
+        </fieldset>
+
+        <button id="generate-button" class="primary-button wide-button" type="submit">Generate Password</button>
+      </form>
+    </section>
+
+    <section class="panel panel-result">
+      <p class="eyebrow">Output</p>
+      <h2>Your password</h2>
+      <div id="password-output" class="password-display">No password generated yet.</div>
+      <div class="result-actions">
+        <button id="copy-button" class="secondary-button" type="button" disabled>Copy Password</button>
+      </div>
+      <p id="status-message" class="status-message">Saved passwords will be written to <code>data/saved_passwords.txt</code>.</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
